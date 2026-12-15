@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QistPak — Instalment Trap Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">Q</span> QistPak</div>
+  <p class="tagline">Rs 11,333 a month. Rs 36,000 extra. — Instalment trap checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — the person is invented for this UX concept demo. Rates are published figures checked Sep–Dec 2026 for a Rs 100,000 phone; monthly figures are rounded by the sellers, so monthly × months can differ from the published total by a few rupees. Unofficial concept, not financial advice: confirm the total before buying.</p>
+</header>
+
+<nav class="tabs" aria-label="QistPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Checker</button>
+  <button id="tab-compare" class="tab-btn" data-tab="compare">Compare</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Save First</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">CHECKER — THE TOTAL BEHIND THE MONTHLY FIGURE · SAMPLE</p>
+    <h2>Rs 11,333 a month. Rs 36,000 extra.</h2>
+    <p class="hint">December 2026 — phones and fridges on qist everywhere. The monthly figure looks easy; the total is hidden. Enter the cash price, the monthly figure, the months and any down payment — QistPak prints the honest total.</p>
+    <div class="verify-row">
+      <label>Cash price (Rs)
+        <input id="check-cash" type="number" min="0" step="1000" value="100000">
+      </label>
+      <label>Monthly (Rs)
+        <input id="check-monthly" type="number" min="0" step="100" value="11333">
+      </label>
+      <label>Months
+        <input id="check-months" type="number" min="0" step="1" value="12">
+      </label>
+      <label>Down payment (Rs)
+        <input id="check-down" type="number" min="0" step="1000" value="0">
+      </label>
+      <button id="check-btn">Check the total</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <div class="alert ok"><strong>HAMZA TARIQ, 24, PESHAWAR — NO CREDIT CARD</strong><p>Hamza wants a Rs 100,000 phone. The shop quotes Rs 11,333 a month for 12 months (PriceOye/FinPro 36% flat, published rate): published total Rs 136,000, Rs 36,000 extra. The cheap 0% card plan (Rs 102,500 total) needs a credit card — and only ~3.11m cards exist for ~128m adults (end-2025). Hamza has no card.</p></div>
+    <div class="alert warn"><strong>THE MONTHLY FIGURE IS THE AD. THE TOTAL IS THE PRICE.</strong><p>Flat markup is charged on the full cash price for the whole term, so 36% flat costs far more than it sounds. Ask one question before signing: what do I pay in total?</p></div>
+  </section>
+
+  <section class="card" id="section-compare" style="display:none">
+    <p class="eyebrow">COMPARE — SAME RS 100,000 PHONE, EVERY PLAN · PUBLISHED RATES</p>
+    <h2>Same phone. Four prices — and more.</h2>
+    <p class="hint">Every published plan for the same Rs 100,000 phone, sorted by the total you actually pay. Rates checked Sep–Dec 2026 — confirm before buying.</p>
+    <div id="compare-list"></div>
+    <p id="compare-summary" class="hint"></p>
+    <div class="alert ok"><strong>SECP WHITELIST · SEP 2026</strong><p>BNPL names on the whitelist: QistBazaar, Baadmay, Alif Shop, PalmPay. If a BNPL name is not listed, ask why before signing. Bank card instalments: HBL 24%/yr + Rs 1,200, UBL 29%/yr.</p></div>
+    <div class="alert risk"><strong>NO-CARD COSTS MORE</strong><p>Samsung/QistBazaar no-card, 12 mo: Rs 30,000 down, then repay the Rs 70,000 balance as Rs 95,900 — Rs 25,900 extra, 37% of the balance. Total Rs 125,900.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">SAVE FIRST — SAVE THE QIST INSTEAD OF PAYING IT · SAMPLE</p>
+    <h2>Save first. Keep Rs 36,000.</h2>
+    <p class="hint">If you can pay the qist every month, you can save the same amount instead — then buy in cash, sooner, with no markup, no late fee and no early-settlement fee.</p>
+    <div class="verify-row">
+      <label>Cash price (Rs)
+        <input id="plan-price" type="number" min="0" step="1000" value="100000">
+      </label>
+      <label>Save monthly (Rs)
+        <input id="plan-save" type="number" min="0" step="100" value="11333">
+      </label>
+      <label>Qist monthly (Rs)
+        <input id="plan-qist-monthly" type="number" min="0" step="100" value="11333">
+      </label>
+      <label>Qist months
+        <input id="plan-qist-months" type="number" min="0" step="1" value="12">
+      </label>
+      <button id="plan-btn">Plan it</button>
+    </div>
+    <div id="plan-result"></div>
+    <p id="plan-summary" class="hint"></p>
+    <div class="alert ok"><strong>HAMZA'S PLAN</strong><p>Save Rs 11,333 a month: month 9 holds Rs 101,997 — phone bought in cash, three months sooner than the 12-month qist, Rs 36,000 kept. Or save Rs 8,334 a month for 12 months (Rs 100,008) and pay the same cash price with no extra at all.</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · QIST QUIZ</p>
+    <h2>Spot the trap. Before you sign.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means the monthly figure cannot fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Before you sign — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <h3>Published rates, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>SEE THE TOTAL. NOT THE MONTHLY.</strong><p>Cash price, down payment, monthly × months, fees. Four numbers, one honest total — then decide.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>QistPak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with PriceOye, FinPro, Oraan, JazzCash, QistBazaar, Daraz, Easypaisa, SECP or any bank, and not financial advice. The person is sample data; rates are published Sep–Dec 2026 figures — confirm the total before buying.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
